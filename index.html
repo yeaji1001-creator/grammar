@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수능 핵심 어법 & 어휘 3단계 마스터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-en {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- 상단 헤더 & 단계 네비게이션 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            G
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">핵심 어법 & 어휘 3단계 마스터</h1>
+            <p class="text-xs text-slate-500">기출 지문 10선(26105-0001~0010) 완벽 분석 커리큘럼</p>
+          </div>
+        </div>
+
+        <!-- 진행 상태 요약 뱃지 -->
+        <div class="flex items-center gap-2 text-xs font-medium">
+          <span id="badge-s1" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200">1단계: 미완료</span>
+          <span id="badge-s2" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200">2단계: 잠김</span>
+          <span id="badge-s3" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200">3단계: 잠김</span>
+        </div>
+      </div>
+
+      <!-- 4단계 네비게이션 바 -->
+      <nav class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="학습 단계 선택">
+        <button onclick="switchTab(0)" id="nav-0" class="nav-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">
+          <span>📖 0단계: 개념 & 단어</span>
+        </button>
+        <button onclick="switchTab(1)" id="nav-1" class="nav-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+          <span>🌱 1단계: 기초 (5/10)</span>
+        </button>
+        <button onclick="switchTab(2)" id="nav-2" class="nav-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed">
+          <span id="nav-2-icon">🔒</span>
+          <span>🔥 2단계: 심화 (8/10)</span>
+        </button>
+        <button onclick="switchTab(3)" id="nav-3" class="nav-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed">
+          <span id="nav-3-icon">🔒</span>
+          <span>👑 3단계: 마스터 (10/10)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 안내 토스트 메시지 박스 (alert 대신 사용) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg border border-slate-700 animate-fade-in">
+    <div class="flex items-center gap-2.5">
+      <span class="text-amber-400 text-base">⚠️</span>
+      <span id="toast-msg">이전 단계를 먼저 통과해야 합니다.</span>
+    </div>
+  </div>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 0단계: 문법 개념 & 필수 단어장 ==================== -->
+    <section id="stage-0" class="animate-fade-in">
+      <!-- 서브 탭 전환 (문법 개념 10선 / 필수 어휘장) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">STEP 0 · 사전 학습</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">핵심 문법 개념 & 필수 어휘 익히기</h2>
+            <p class="text-sm text-slate-600 mt-1">문제를 풀기 전, 10개 지문에 출제된 핵심 어법 포인트와 단어를 먼저 학습하세요.</p>
+          </div>
+          <div class="flex bg-slate-100 p-1 rounded-xl self-start sm:self-center">
+            <button onclick="switchSubTab('grammar')" id="subtab-grammar" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all">
+              문법 개념 10선
+            </button>
+            <button onclick="switchSubTab('vocab')" id="subtab-vocab" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+              필수 단어장 (<span id="vocab-count">0</span>개)
+            </button>
+          </div>
+        </div>
+
+        <!-- 문법 개념 10선 뷰 -->
+        <div id="view-grammar" class="mt-6 space-y-5">
+          <div id="grammar-cards-container" class="grid grid-cols-1 gap-5">
+            <!-- JS로 동적 생성 -->
+          </div>
+        </div>
+
+        <!-- 필수 어휘장 뷰 -->
+        <div id="view-vocab" class="mt-6 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div class="flex items-center gap-2 text-sm text-slate-700 font-medium">
+              <span>암기 완료:</span>
+              <span id="memorized-counter" class="font-bold text-indigo-600">0 / 0</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleHideMeanings()" id="btn-hide-meanings" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-all">
+                👁️ 뜻 가리기 (암기 테스트)
+              </button>
+              <button onclick="filterUnmemorized()" id="btn-filter-vocab" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-all">
+                📌 미암기 단어만 보기
+              </button>
+            </div>
+          </div>
+          <div id="vocab-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- JS로 동적 생성 -->
+          </div>
+        </div>
+
+        <!-- 하단 1단계 시작 CTA -->
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-indigo-50/70 p-5 rounded-2xl border border-indigo-100">
+          <div>
+            <h3 class="font-bold text-indigo-950 text-base">개념과 단어 학습을 마치셨나요?</h3>
+            <p class="text-xs sm:text-sm text-indigo-700 mt-0.5">1단계(10문제 중 5문제 이상 정답)를 통과하면 2단계가 열립니다.</p>
+          </div>
+          <button onclick="switchTab(1)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+            <span>1단계 기초 문제 풀기</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1~3단계: 퀴즈 인터페이스 ==================== -->
+    <section id="stage-quiz" class="hidden animate-fade-in">
+      <!-- 퀴즈 상단 상태바 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <span id="quiz-level-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-1">STAGE 1 · 기초 다지기</span>
+            <h2 id="quiz-level-title" class="text-lg sm:text-xl font-extrabold text-slate-900">1단계 기초 문법 테스트</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <span class="text-xs text-slate-500 block">통과 기준</span>
+              <span id="quiz-pass-req" class="text-sm font-bold text-indigo-600">10문제 중 5개 이상</span>
+            </div>
+            <div class="h-8 w-px bg-slate-200"></div>
+            <div class="text-right">
+              <span class="text-xs text-slate-500 block">현재 정답 수</span>
+              <span class="text-sm font-extrabold text-emerald-600"><span id="quiz-current-score">0</span> / 10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 진행률 프로그레스 바 -->
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 10%;"></div>
+        </div>
+        <div class="flex justify-between text-xs text-slate-500 mt-1.5 font-medium">
+          <span>문제 <strong id="quiz-q-num" class="text-slate-800">1</strong> / 10</span>
+          <span id="quiz-concept-tag" class="text-indigo-600 font-semibold">#핵심개념</span>
+        </div>
+      </div>
+
+      <!-- 문제 카드 (진행 중일 때 표시) -->
+      <div id="quiz-active-card" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+        <!-- 지시문 -->
+        <p id="quiz-instruction" class="text-sm font-bold text-indigo-600 mb-3">
+          다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.
+        </p>
+
+        <!-- 영어 문제 문장 박스 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6 mb-6">
+          <p id="quiz-sentence" class="font-en text-base sm:text-lg leading-relaxed text-slate-900 font-medium">
+            <!-- 문제 텍스트 -->
+          </p>
+        </div>
+
+        <!-- 선택지 버튼 리스트 -->
+        <div id="quiz-options" class="grid grid-cols-1 gap-3">
+          <!-- 선택지 버튼 동적 생성 -->
+        </div>
+
+        <!-- 즉시 해설 및 한글 해석 패널 (정답 선택 즉시 노출) -->
+        <div id="quiz-feedback-panel" class="hidden mt-6 pt-6 border-t border-slate-200 animate-fade-in">
+          <div id="feedback-banner" class="flex items-center gap-2.5 px-4 py-3 rounded-xl font-bold text-sm mb-4">
+            <!-- 정답 / 오답 배너 -->
+          </div>
+
+          <div class="space-y-3 bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200">
+            <div>
+              <span class="inline-block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">✅ 정답</span>
+              <p id="feedback-answer" class="text-sm sm:text-base font-bold text-emerald-700"></p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/80">
+              <span class="inline-block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">🇰🇷 문장 한글 해석</span>
+              <p id="feedback-translation" class="text-sm text-slate-800 leading-relaxed"></p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/80">
+              <span class="inline-block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">💡 상세 문법 해설</span>
+              <p id="feedback-explanation" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- 다음 문제 버튼 -->
+          <div class="mt-5 flex justify-end">
+            <button onclick="nextQuestion()" id="btn-next-question" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+              <span id="btn-next-text">다음 문제로 이동</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 단계 완료 결과 화면 (10문제 종료 후 표시) -->
+      <div id="quiz-result-card" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center animate-fade-in">
+        <div id="result-icon" class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl mb-4 shadow-sm">
+          🎉
+        </div>
+        <span id="result-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2">
+          합격 · PASS
+        </span>
+        <h3 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          축하합니다! 1단계를 통과했습니다!
+        </h3>
+        <p id="result-desc" class="text-sm sm:text-base text-slate-600 mt-2 max-w-md mx-auto">
+          총 10문제 중 <strong class="text-indigo-600">8문제</strong>를 맞혔습니다. 다음 단계가 잠금 해제되었습니다.
+        </p>
+
+        <!-- 점수 요약 박스 -->
+        <div class="mt-6 max-w-sm mx-auto bg-slate-50 rounded-2xl p-4 border border-slate-200 flex items-center justify-around">
+          <div>
+            <span class="text-xs text-slate-500 block">내 점수</span>
+            <span id="result-score-num" class="text-2xl font-extrabold text-slate-900">8 / 10</span>
+          </div>
+          <div class="h-10 w-px bg-slate-200"></div>
+          <div>
+            <span class="text-xs text-slate-500 block">통과 기준</span>
+            <span id="result-req-num" class="text-2xl font-extrabold text-indigo-600">5 / 10</span>
+          </div>
+        </div>
+
+        <!-- 액션 버튼 그룹 -->
+        <div id="result-actions" class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <!-- JS로 상태에 맞춰 버튼 생성 -->
+        </div>
+
+        <!-- 틀린 문제 오답 리뷰 섹션 -->
+        <div id="wrong-review-section" class="hidden mt-8 pt-6 border-t border-slate-200 text-left">
+          <h4 class="text-base font-extrabold text-rose-600 mb-3 flex items-center gap-1.5">
+            <span>📝 틀린 문제 바로 복습하기</span>
+          </h4>
+          <div id="wrong-review-list" class="space-y-3">
+            <!-- 오답 카드 동적 생성 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>수능·내신 핵심 어법 10개 지문 기반 인터랙티브 학습 시스템</span>
+      <span>1단계(5개↑) → 2단계(8개↑) → 3단계(10개 만점)</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 데이터 정의: 0단계 핵심 문법 개념 10선 (하위권 눈높이 쉬운 버전)
+    // =========================================================================
+    const GRAMMAR_CONCEPTS = [
+      {
+        id: 1,
+        code: "26105-0001",
+        title: "~하더라도: 부사(-ly) 말고 형용사 쓰기!",
+        cheatKey: "뒤에 is(be동사)가 보이면? -ly 붙은 부사 말고 형용사(natural) 고르기!",
+        easyExample: "As <u>natural</u> as it is → is 뒤에는 -ly 금지!",
+        easyDesc: "해석은 '자연스럽게' 같아 보여도, 뒤에 is가 있을 때는 짝꿍으로 형용사를 써야 해요.",
+        example: "Yet as natural (X naturally) as this way of thinking is, you will not find it reflected in science. / ... neither does the flow of time.",
+        translation: "그러나 이러한 사고방식이 자연스러울지라도, 여러분은 이것이 과학에 반영된 것은 발견할 수 없을 것이다. / ... 시간의 흐름도 역시 그렇지 않다.",
+        trap: "해석에 속아서 naturally(-ly)를 고르면 바로 오답!"
+      },
+      {
+        id: 2,
+        code: "26105-0002",
+        title: "what vs whatever: 상관없이 다 될 땐 whatever!",
+        cheatKey: "문장 맨 앞이나 콤마(,) 앞에서 '무엇을 ~하든지 상관없이' 뜻이면 무조건 whatever!",
+        easyExample: "<u>Whatever</u> they do, it never seems good enough. → 뭘 하든 상관없이!",
+        easyDesc: "뒤에 이미 완전한 문장(it never seems...)이 따로 살아있으면 앞에는 whatever가 와야 해요.",
+        example: "They are troubled because whatever they do it never seems good enough. / Living your life in pursuit of someone else’s expectations is difficult.",
+        translation: "그들은 무엇을 하든지 결코 충분해 보이지 않기 때문에 괴롭다. / 타인의 기대를 추구하며 삶을 사는 것은 힘들다.",
+        trap: "what은 명사절(주어·목적어·보어) 역할만 할 수 있어서, 완전한 문장 앞에 부사처럼 따로 쓸 수 없어요."
+      },
+      {
+        id: 3,
+        code: "26105-0003",
+        title: "한 문장에 진짜 동사(대장)는 꼭 1개!",
+        cheatKey: "앞에 진짜 동사가 하나도 없다면? ~ing(being) 말고 진짜 동사(is) 쓰기!",
+        easyExample: "The package [used by us] <u>is</u> complex. → ~ing(being)는 동사 불가!",
+        easyDesc: "문장이 길어서 헷갈릴 땐 묶음(used by ~)을 지워보세요. 대장 동사가 없으면 is를 넣어주세요.",
+        example: "The package of tools, foraging techniques, ecological knowledge, and social arrangements [used by any group of foragers] is (X being) far too complex.",
+        translation: "어떤 수렵·채집 집단이 사용하는 도구, 채집 기술, 생태 지식, 사회적 설비의 모음은 너무나 복잡하다.",
+        trap: "중간에 끼어든 used를 진짜 동사로 착각하고 being을 고르지 마세요."
+      },
+      {
+        id: 4,
+        code: "26105-0004",
+        title: "make / find + it + 형용사 뒤에는 to부정사!",
+        cheatKey: "make나 find 뒤에 it + 형용사가 보이면, 진짜 행동은 무조건 to + 동사원형!",
+        easyExample: "make <u>it</u> easier for us <u>to perceive</u> → it(가짜) + to(진짜)!",
+        easyDesc: "영어는 긴 말이 목적어 자리에 오는 걸 싫어해서 가짜 it을 세워두고 진짜 행동(to ~)을 뒤로 빼요.",
+        example: "Such closeness and familiarity make it easier for us to perceive (X perceive) the imaginary story to be a real one.",
+        translation: "이러한 친밀함과 익숙함은 우리가 상상의 이야기를 실제인 것으로 인식하기 더 쉽게 해 준다.",
+        trap: "make만 보고 동사원형(perceive) 쓰면 함정에 빠집니다."
+      },
+      {
+        id: 5,
+        code: "26105-0005",
+        title: "주어가 길면 맨 앞 핵심 단어만 보기!",
+        cheatKey: "꾸며주는 말은 다 지우고, 맨 앞 진짜 주어(patients)만 보고 -s 붙일지 결정!",
+        easyExample: "<u>Patients</u> [recovering from...] <u>know</u> → 여러 명이니까 -s 빼기!",
+        easyDesc: "동사 바로 앞에 단수 단어(system)가 있어도 속지 마세요. 진짜 주인은 저 멀리 맨 앞의 patients예요.",
+        example: "as patients [recovering from a brain injury affecting the motor system] know (X knows). / It is the older parts of our brain that support these automatic processes.",
+        translation: "운동계에 영향을 미치는 뇌 손상에서 회복 중인 환자들이 알고 있는 것처럼. / 이러한 자동적 과정을 지원하는 것은 바로 우리 뇌의 오래된 부위들이다.",
+        trap: "동사 바로 앞 단어(system)에 맞춰 knows를 고르면 오답!"
+      },
+      {
+        id: 6,
+        code: "26105-0006",
+        title: "When 절 끝나고 주어가 없으면 명령문!",
+        cheatKey: "접속사(When/If) 덩어리가 끝나고 콤마(,) 뒤에 동사가 없으면, 동사원형(Realize)!",
+        easyExample: "When you feel nervous, <u>realize</u> that... → '~해라!' 명령하기!",
+        easyDesc: "뒤에 다른 동사가 하나도 없다면 명령하는 문장이 되어야 해요. ~ing(realizing)는 명령을 못 해요.",
+        example: "When you feel your heart beating or your breath quickening, realize (X realizing) that it is your body’s way of giving you energy.",
+        translation: "심장 박동이나 호흡이 빨라지는 것을 느낄 때, 그것이 에너지를 주려는 몸의 방식이라는 것을 깨달으라.",
+        trap: "콤마(,)만 보고 습관적으로 ~ing(realizing)를 고르지 마세요."
+      },
+      {
+        id: 7,
+        code: "26105-0007",
+        title: "문장 맨 앞 '~하는 것은'은 -ing 붙이기!",
+        cheatKey: "문장 맨 앞에서 주어('~하는 것은') 역할을 할 땐 동사원형 말고 -ing(Learning)!",
+        easyExample: "<u>Learning</u> how to choose <u>requires</u>... → 주어 자리엔 -ing, 동사는 단수(-s)!",
+        easyDesc: "동사원형(Learn)으로 시작하면 '배워라!'라는 명령이 돼요. 뒤에 진짜 동사(requires)가 있으면 Learning이 정답!",
+        example: "Learning (X Learn) how to choose from alternatives and make a decision requires not only good personal values, but also knowledge competence.",
+        translation: "대안 중에서 선택하고 결정을 내리는 방법을 배우는 것은 훌륭한 개인적 가치관뿐만 아니라 지식 역량도 필요로 한다.",
+        trap: "주어부가 길어지면 맨 앞 Learn을 명령문으로 착각하기 쉬워요."
+      },
+      {
+        id: 8,
+        code: "26105-0008",
+        title: "belief, fact 뒤 that 안에도 진짜 동사가 필요!",
+        cheatKey: "belief/fact + that 뒤 문장에도 ~ing(depending) 말고 진짜 동사(depend) 꼭 넣기!",
+        easyExample: "the belief that successes <u>depend</u> on effort → that 안에도 대장 동사 필수!",
+        easyDesc: "~ing(depending)는 절대로 혼자서 동사 역할을 할 수 없어요. 주어(successes) 짝꿍 동사 depend를 쓰세요.",
+        example: "With this form of agency comes the belief that individual successes depend (X depending) primarily on one’s own abilities.",
+        translation: "이러한 형태의 주체성과 함께 개인의 성공이 주로 자신의 능력에 달려 있다는 믿음이 온다.",
+        trap: "depending이 '달려 있다'처럼 해석돼도 문법적 동사는 아니에요."
+      },
+      {
+        id: 9,
+        code: "26105-0009",
+        title: "뒤에 '완벽한 문장'이 오면 in which!",
+        cheatKey: "which 뒤에 주어·동사·목적어가 다 있는 '완벽한 문장'이 오면 앞에 in/during 꼭 챙기기!",
+        easyExample: "a book <u>in which</u> she looks at the ways → 빈자리가 없으니 in which!",
+        easyDesc: "which 혼자 쓰면 뒷문장에 빈자리(주어/목적어 없음)가 있어야 해요. 완벽하면 in which를 골라주세요.",
+        example: "Christine Finn has written a brilliant book, in which (X which) she looks at the ways they are disposed of. / I find it much harder to throw one out.",
+        translation: "Christine Finn은 훌륭한 책을 썼는데, 그 책에서 작가는 그것들이 처리되는 방식들을 살펴본다. / 나는 그것을 버리는 것이 훨씬 더 어렵다고 여긴다.",
+        trap: "앞 단어가 사물(book)이라고 무조건 which만 고르지 마세요."
+      },
+      {
+        id: 10,
+        code: "26105-0010",
+        title: "이미 동사가 있으면 p.p. & 접속사 중복 금지!",
+        cheatKey: "① 동사가 이미 있으면 p.p.(transformed)로 꾸미기! ② 접속사(Although)가 이미 있으면 which 대신 it!",
+        easyExample: "horses <u>transformed</u> from mice / Although ..., <u>it</u> is fine.",
+        easyDesc: "한 문장에 본동사가 또 나올 수 없고, 문장 이어주는 접속사가 이미 있는데 which(접속사 역할 겸함)를 또 쓰면 안 돼요.",
+        example: "coaches drawn by white horses transformed from white mice. / For a caterpillar to turn into a butterfly is not a problem. / Although no butterfly has been seen..., it (X which) should not surprise us.",
+        translation: "흰 쥐로부터 변한 흰 말이 끄는 마차. / 애벌레가 나비로 변하는 것은 문제가 아니다. / 나비가 애벌레로 변하는 것을 본 적이 없더라도, 그것은 우리를 놀라게 하지 않을 것이다.",
+        trap: "Although 뒤 콤마(,)만 보고 습관적으로 which를 고르면 오답!"
+      }
+    ];
+
+    // =========================================================================
+    // 2. 데이터 정의: Word Check 필수 어휘 (10개 지문 전체 어휘 수록)
+    // =========================================================================
+    const VOCAB_LIST = [
+      // 0001
+      { word: "anticipate", meaning: "예상하다, 기대하다", code: "0001" },
+      { word: "constantly", meaning: "지속적으로, 계속", code: "0001" },
+      { word: "intuition", meaning: "직관(력)", code: "0001" },
+      { word: "fixed", meaning: "고정된", code: "0001" },
+      { word: "immediate", meaning: "당면한, 즉각적인", code: "0001" },
+      { word: "reflect", meaning: "반영하다, 반사하다", code: "0001" },
+      { word: "equation", meaning: "방정식", code: "0001" },
+      { word: "physics", meaning: "물리학", code: "0001" },
+      // 0002
+      { word: "perfectionist", meaning: "완벽주의자", code: "0002" },
+      { word: "trouble", meaning: "괴롭히다", code: "0002" },
+      { word: "conclude", meaning: "결론을 내리다", code: "0002" },
+      { word: "standard", meaning: "기준", code: "0002" },
+      { word: "struggle", meaning: "몸부림치다, 분투하다", code: "0002" },
+      { word: "spouse", meaning: "배우자", code: "0002" },
+      { word: "pursuit", meaning: "추구", code: "0002" },
+      { word: "self-fulfillment", meaning: "자기실현", code: "0002" },
+      // 0003
+      { word: "exceptionally", meaning: "대단히, 예외적으로", code: "0003" },
+      { word: "adapt to", meaning: "~에 적응하다", code: "0003" },
+      { word: "confront", meaning: "직면하다", code: "0003" },
+      { word: "forage", meaning: "(식량을) 구하러 다니다, 채집하다", code: "0003" },
+      { word: "ecological", meaning: "생태의", code: "0003" },
+      { word: "arrangement", meaning: "설비, 장치, 배열", code: "0003" },
+      { word: "accumulate", meaning: "축적하다", code: "0003" },
+      { word: "exceed", meaning: "능가하다", code: "0003" },
+      { word: "capacity", meaning: "능력, 수용력", code: "0003" },
+      // 0004
+      { word: "closeness", meaning: "친밀(함)", code: "0004" },
+      { word: "intensity", meaning: "강도, 세기", code: "0004" },
+      { word: "induce", meaning: "유발하다", code: "0004" },
+      { word: "familiarity", meaning: "익숙함", code: "0004" },
+      { word: "fictional", meaning: "허구의", code: "0004" },
+      { word: "suppose", meaning: "상정하다, 추정하다", code: "0004" },
+      { word: "variable", meaning: "변수; 변동이 심한", code: "0004" },
+      { word: "contemporary", meaning: "동시대의, 현대의", code: "0004" },
+      { word: "citizenry", meaning: "시민(들)", code: "0004" },
+      // 0005
+      { word: "consciously", meaning: "의식적으로", code: "0005" },
+      { word: "contract", meaning: "수축시키다, 수축하다", code: "0005" },
+      { word: "tiresome", meaning: "성가신, 피곤한", code: "0005" },
+      { word: "motor system", meaning: "운동계", code: "0005" },
+      { word: "autopilot", meaning: "자동 조종 (장치)", code: "0005" },
+      { word: "perceive", meaning: "지각하다, 인식하다", code: "0005" },
+      { word: "awareness", meaning: "의식, 인식", code: "0005" },
+      // 0006
+      { word: "physiology", meaning: "생리 기능, 생리학", code: "0006" },
+      { word: "transform", meaning: "바꾸다, 변형하다", code: "0006" },
+      { word: "courage", meaning: "용기", code: "0006" },
+      { word: "pressure", meaning: "압박(감), 억압", code: "0006" },
+      { word: "anxiety", meaning: "불안(감), 걱정", code: "0006" },
+      { word: "strategy", meaning: "전략, 전술", code: "0006" },
+      { word: "quicken", meaning: "빨라지다, 재촉하다", code: "0006" },
+      // 0007
+      { word: "ethical", meaning: "윤리적인", code: "0007" },
+      { word: "identifiable", meaning: "식별 가능한", code: "0007" },
+      { word: "alternative", meaning: "대안", code: "0007" },
+      { word: "competence", meaning: "역량, 능력", code: "0007" },
+      { word: "policy", meaning: "정책, 방침", code: "0007" },
+      { word: "guidance", meaning: "지침, 안내", code: "0007" },
+      // 0008
+      { word: "individualistic", meaning: "개인주의적인", code: "0008" },
+      { word: "agency", meaning: "주체성, 주도성", code: "0008" },
+      { word: "self-worth", meaning: "자아 존중감, 자부심", code: "0008" },
+      { word: "primarily", meaning: "주로", code: "0008" },
+      { word: "ultimately", meaning: "궁극적으로, 결국", code: "0008" },
+      { word: "cope", meaning: "대처하다", code: "0008" },
+      { word: "interdependent", meaning: "상호 의존적인", code: "0008" },
+      // 0009
+      { word: "commodity", meaning: "생활필수품, 상품", code: "0009" },
+      { word: "bygone", meaning: "한물간, 지나간", code: "0009" },
+      { word: "dispose of", meaning: "~을 처리하다, 처분하다", code: "0009" },
+      { word: "literally", meaning: "말 그대로, 글자 그대로", code: "0009" },
+      { word: "vintage", meaning: "구식의, 고전적인", code: "0009" },
+      // 0010
+      { word: "profoundly", meaning: "매우, 깊이", code: "0010" },
+      { word: "transition", meaning: "변화, 변이", code: "0010" },
+      { word: "virtually", meaning: "사실상", code: "0010" },
+      { word: "rule out", meaning: "~을 배제하다", code: "0010" },
+      { word: "caterpillar", meaning: "애벌레", code: "0010" }
+    ];
+
+    // =========================================================================
+    // 3. 단계별 퀴즈 데이터 (1단계 10문제, 2단계 10문제, 3단계 10문제)
+    // =========================================================================
+    const QUIZ_DATA = {
+      1: [
+        {
+          concept: "보어 자리 형용사 vs 부사",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "As _______ as this way of thinking is, you will not find it reflected in science.",
+          options: ["natural", "naturally"],
+          answerIndex: 0,
+          translation: "이러한 사고방식이 자연스러울지라도, 여러분은 이것이 과학에 반영된 것은 발견할 수 없을 것이다.",
+          explanation: "양보 구문 「as + 형용사/부사 + 주어 + 동사(is)」에서 뒤따르는 동사 is의 주격보어 자리이므로 부사(naturally)가 아닌 형용사 natural이 와야 합니다."
+        },
+        {
+          concept: "동명사 주어",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "_______ your life in pursuit of someone else’s expectations is a difficult way to live.",
+          options: ["Live", "Living"],
+          answerIndex: 1,
+          translation: "다른 누군가의 기대를 추구하며 여러분의 삶을 사는 것은 힘든 삶의 방식이다.",
+          explanation: "문장의 술어동사 is 앞에 위치하여 주어 역할을 해야 하므로, 동사원형(Live)이 아닌 동명사 Living이 적절합니다."
+        },
+        {
+          concept: "가목적어 it 구문",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Closeness and familiarity make _______ easier for us to perceive the story as real.",
+          options: ["it", "them"],
+          answerIndex: 0,
+          translation: "친밀함과 익숙함은 우리가 그 이야기를 실제인 것으로 인식하기 더 쉽게 해 준다.",
+          explanation: "뒤에 이어지는 진목적어 'to perceive ~'를 대신하는 형식상의 목적어(가목적어) 자리이므로 단수 대명사 it을 써야 합니다."
+        },
+        {
+          concept: "주어-동사 수일치",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Patients recovering from a severe brain injury _______ how slow movement can be.",
+          options: ["know", "knows"],
+          answerIndex: 0,
+          translation: "심각한 뇌 손상에서 회복 중인 환자들은 움직임이 얼마나 느릴 수 있는지 알고 있다.",
+          explanation: "주어의 핵심 명사가 복수형인 Patients이므로 복수동사 know가 와야 합니다. recovering 이하 수식어구에 현혹되지 마세요."
+        },
+        {
+          concept: "준사역동사 help의 목적격보어",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Viewing stress as a resource can help you _______ your best under pressure.",
+          options: ["do", "doing"],
+          answerIndex: 0,
+          translation: "스트레스를 자원으로 보는 것은 여러분이 압박감 속에서도 최선을 다하도록 도울 수 있다.",
+          explanation: "준사역동사 help는 목적어(you) 뒤에 목적격보어로 동사원형(do)이나 to부정사(to do)를 취합니다."
+        },
+        {
+          concept: "동명사 주어의 단수 취급",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Learning how to choose from alternatives _______ good personal values.",
+          options: ["require", "requires"],
+          answerIndex: 1,
+          translation: "대안 중에서 선택하는 방법을 배우는 것은 훌륭한 개인적 가치관을 필요로 한다.",
+          explanation: "동명사구(Learning ~)가 문장의 주어일 때는 단수 취급하므로 단수동사 requires가 알맞습니다."
+        },
+        {
+          concept: "능동 vs 수동 분사",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "The independent self may be more _______ to cope by appealing to a sense of control.",
+          options: ["driving", "driven"],
+          answerIndex: 1,
+          translation: "독립적 자아는 통제 의식에 호소함으로써 대처하도록 더 많이 유도될 수도 있다.",
+          explanation: "주어인 The independent self가 '유도되는(drive의 대상)' 수동의 의미이므로 과거분사 driven이 적절합니다."
+        },
+        {
+          concept: "가목적어 it (단수 고정)",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "I find _______ much harder to throw out an old computer than a tumble drier.",
+          options: ["it", "them"],
+          answerIndex: 0,
+          translation: "나는 회전식 건조기보다 오래된 컴퓨터를 버리는 것을 훨씬 더 어렵다고 여긴다.",
+          explanation: "진목적어인 to부정사구(to throw out ~)를 대신하는 가목적어는 항상 it을 사용합니다."
+        },
+        {
+          concept: "부사 수식 (형용사 vs 부사)",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Such fantasies of frogs turning into princes are _______ unrealistic.",
+          options: ["profound", "profoundly"],
+          answerIndex: 1,
+          translation: "개구리가 왕자로 변하는 그러한 공상은 매우 비현실적이다.",
+          explanation: "뒤에 오는 형용사 unrealistic(비현실적인)을 수식해야 하므로 부사 profoundly가 적절합니다."
+        },
+        {
+          concept: "선행사 포함 관계대명사 what",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Most of the time, _______ you are perceiving or thinking happens without awareness.",
+          options: ["what", "that"],
+          answerIndex: 0,
+          translation: "대개는, 여러분이 지각하거나 생각하는 것은 의식 없이 일어난다.",
+          explanation: "문장의 주어 역할을 하는 명사절을 이끌면서, 동시에 뒤따르는 perceiving의 목적어가 빠진 불완전한 절을 취하므로 관계대명사 what이 적절합니다."
+        }
+      ],
+      2: [
+        {
+          concept: "문장의 본동사 vs 분사",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "The package of tools and social arrangements used by foragers _______ far too complex for an individual to create.",
+          options: ["is", "being", "are"],
+          answerIndex: 0,
+          translation: "수렵·채집인이 사용하는 도구와 사회적 설비의 모음은 어느 한 개인이 만들어 내기에는 너무나 복잡하다.",
+          explanation: "주어부의 핵심 명사는 단수인 The package이며, used by foragers는 이를 수식하는 과거분사구입니다. 문장의 본동사가 필요하므로 단수동사 is가 정답입니다."
+        },
+        {
+          concept: "가목적어 뒤 진목적어 형태",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Familiarity makes it easier for viewers _______ the fictional story to be real.",
+          options: ["perceive", "to perceive", "perceived"],
+          answerIndex: 1,
+          translation: "익숙함은 시청자들이 허구의 이야기를 실제인 것으로 인식하기 더 쉽게 만들어 준다.",
+          explanation: "가목적어 it과 의미상 주어(for viewers)에 이어지는 진목적어 자리이므로 to부정사인 to perceive가 와야 합니다."
+        },
+        {
+          concept: "부사절 뒤 주절의 명령문",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "When you feel your heart beating faster, _______ that it is your body’s way of giving you energy.",
+          options: ["realize", "realizing", "to realize"],
+          answerIndex: 0,
+          translation: "심장이 더 빨리 뛰는 것을 느낄 때, 그것이 여러분에게 에너지를 주려는 몸의 방식이라는 것을 깨달으라.",
+          explanation: "When이 이끄는 부사절 뒤에 주절이 와야 하는데 다른 주어·동사가 없으므로 명령문이 되도록 동사원형 realize를 써야 합니다."
+        },
+        {
+          concept: "동격의 that절 내 본동사",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "With agency comes the belief that individual successes _______ primarily on one’s own actions.",
+          options: ["depend", "depending", "to depend"],
+          answerIndex: 0,
+          translation: "주체성과 함께 개인의 성공이 주로 자신의 행동에 달려 있다는 믿음이 온다.",
+          explanation: "the belief와 동격인 접속사 that절 내부의 주어(individual successes) 뒤에 본동사가 필요하므로 복수동사 depend가 적절합니다."
+        },
+        {
+          concept: "전치사 + 관계대명사 vs 관계대명사",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "She has written a brilliant book on old computers, _______ she looks at the ways they are disposed of.",
+          options: ["which", "in which", "what"],
+          answerIndex: 1,
+          translation: "그녀는 오래된 컴퓨터에 관한 훌륭한 책을 썼는데, 그 책에서 그것들이 처리되는 방식들을 살펴본다.",
+          explanation: "관계사 뒤에 'she(주어) + looks at(동사) + the ways(목적어)'의 완전한 절이 이어지므로 전치사 + 관계대명사인 in which가 알맞습니다."
+        },
+        {
+          concept: "과거분사 후치수식 vs 본동사",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Fairy tales are filled with pumpkins turning into coaches drawn by white horses _______ from white mice.",
+          options: ["transformed", "are transformed", "transforming"],
+          answerIndex: 0,
+          translation: "동화는 흰 쥐로부터 변한 흰 말이 끄는 마차로 변하는 호박들로 가득 차 있다.",
+          explanation: "문장의 본동사는 이미 are filled가 있으므로, white horses를 뒤에서 수동으로 수식하는 과거분사 transformed가 와야 합니다."
+        },
+        {
+          concept: "to부정사의 의미상 주어와 명사적 용법",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "However, for a caterpillar _______ into a butterfly is not a biological problem at all.",
+          options: ["turns", "to turn", "turned"],
+          answerIndex: 1,
+          translation: "그러나 애벌레가 나비로 변하는 것은 전혀 생물학적인 문제가 아니다.",
+          explanation: "술어동사 is의 주어 역할을 해야 하므로 의미상 주어(for a caterpillar)와 결합하는 to부정사 to turn이 적절합니다."
+        },
+        {
+          concept: "재귀대명사의 쓰임",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "It feels as though time flows, in the sense that the present is constantly updating _______.",
+          options: ["it", "itself", "them"],
+          answerIndex: 1,
+          translation: "현재가 지속적으로 그 자체를 갱신하고 있다는 의미에서 시간은 흐르는 것처럼 느껴진다.",
+          explanation: "that절의 주어인 the present(현재)와 목적어가 동일한 대상을 가리키므로 재귀대명사 itself를 써야 합니다."
+        },
+        {
+          concept: "선행사를 수식하는 과거분사구",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "TV tends to let us watch characters search for solutions in settings safely _______ from our own.",
+          options: ["distance", "distancing", "distanced"],
+          answerIndex: 2,
+          translation: "TV는 우리가 우리 자신의 환경으로부터 안전하게 거리를 둔 배경에서 인물들이 해결책을 찾는 모습을 보게 하는 경향이 있다.",
+          explanation: "수식받는 명사 settings(배경)가 '거리가 두어진' 수동의 대상이므로 과거분사 distanced가 적절합니다."
+        },
+        {
+          concept: "분사구문 (능동)",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "The autopilot parts of our brain do it automatically, _______ up our conscious mind for harder jobs.",
+          options: ["free", "freeing", "freed"],
+          answerIndex: 1,
+          translation: "우리 뇌의 자동 조종 부위가 그것을 자동으로 수행하여, 우리의 의식적 마음을 더 어려운 일에 사용할 수 있게 해 준다.",
+          explanation: "주절의 결과나 부수 상황을 나타내는 능동 분사구문이므로 현재분사 freeing이 알맞습니다."
+        }
+      ],
+      3: [
+        {
+          concept: "부정어 도치 및 대동사 수일치",
+          instruction: "다음 글의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "The equations of physics do not tell us which events are occurring right now. The present moment ① <u>does</u> not exist in them, and therefore neither ② <u>do</u> the flow of time, which ③ <u>makes</u> physics seem timeless.",
+          options: ["① does", "② do", "③ makes"],
+          answerIndex: 1,
+          translation: "물리학의 방정식은 어떤 사건이 지금 발생하고 있는지 말해 주지 않는다. 현재 순간은 그것들 안에 존재하지 않으며, 따라서 시간의 흐름도 그러하지 않은데, 이는 물리학을 시간을 초월한 것처럼 보이게 만든다.",
+          explanation: "② 부정어 neither가 절 앞에 와서 도치된 구문으로, 도치된 주어의 핵이 단수 명사인 the flow이므로 복수 대동사 do가 아니라 단수 대동사 does로 고쳐야 합니다."
+        },
+        {
+          concept: "복합관계대명사 whatever (양보 부사절)",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Perfectionists feel chronically anxious because _______ they accomplish, it never feels satisfactory to them.",
+          options: ["what", "whatever", "which"],
+          answerIndex: 1,
+          translation: "완벽주의자들은 무엇을 성취하든지 결코 자신들에게 만족스럽게 느껴지지 않기 때문에 만성적으로 불안해한다.",
+          explanation: "because절 내부에서 주절(it never feels ~) 앞에 독립된 양보 부사절('무엇을 ~하든지')이 와야 하므로 복합관계대명사 whatever가 정답입니다."
+        },
+        {
+          concept: "문장 구조와 본동사 판별 (어법상 틀린 것 찾기)",
+          instruction: "다음 문장의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "The complex package of foraging techniques and social arrangements ① <u>used</u> by hunter-gatherers ② <u>being</u> far too intricate for any single person ③ <u>to invent</u> alone.",
+          options: ["① used", "② being", "③ to invent"],
+          answerIndex: 1,
+          translation: "수렵·채집인들이 사용하는 채집 기술과 사회적 설비의 복잡한 모음은 어느 한 개인이 혼자 발명하기에는 너무나 정교하다.",
+          explanation: "② 주어 The complex package ~ arrangements에 연결되는 문장의 본동사 자리이므로 분사 being을 단수동사 is로 고쳐야 합니다."
+        },
+        {
+          concept: "가목적어 + 의미상 주어 + 진목적어 구조",
+          instruction: "다음 문장의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "Emotional closeness makes ① <u>it</u> much ② <u>easier</u> for audiences ③ <u>perceive</u> fictional characters as real people.",
+          options: ["① it", "② easier", "③ perceive"],
+          answerIndex: 2,
+          translation: "정서적 친밀감은 관객들이 허구의 등장인물을 실제 사람으로 인식하는 것을 훨씬 더 쉽게 만들어 준다.",
+          explanation: "③ make의 가목적어 it에 대응하는 진목적어 자리이므로 동사원형 perceive를 to부정사인 to perceive로 고쳐야 합니다."
+        },
+        {
+          concept: "접속사 유무에 따른 대명사 vs 관계대명사",
+          instruction: "다음 문장의 빈칸에 어법상 가장 적절한 것을 고르세요.",
+          sentence: "Although no butterfly has ever been observed turning back into a caterpillar, _______ should not surprise us.",
+          options: ["which", "it", "what"],
+          answerIndex: 1,
+          translation: "나비가 다시 애벌레로 변하는 것이 관찰된 적은 결코 없지만, 그것은 우리를 놀라게 하지 않을 것이다.",
+          explanation: "앞에 이미 양보의 접속사 Although가 두 절을 연결하고 있으므로, 접속사 기능을 겸하는 관계대명사 which는 쓸 수 없고 앞 절의 내용을 받는 대명사 it을 써야 합니다."
+        },
+        {
+          concept: "부사구 도치 & 동격 that절 본동사",
+          instruction: "다음 문장의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "With this sense of agency ① <u>comes</u> the strong belief ② <u>that</u> personal achievements ③ <u>depending</u> mainly on one’s own effort.",
+          options: ["① comes", "② that", "③ depending"],
+          answerIndex: 2,
+          translation: "이러한 주체 의식과 함께 개인의 성취가 주로 자신의 노력에 달려 있다는 강한 믿음이 온다.",
+          explanation: "③ the strong belief와 동격인 접속사 that절 내부의 주어(personal achievements)에 이어지는 본동사가 필요하므로 depending을 depend로 고쳐야 합니다."
+        },
+        {
+          concept: "전치사 + 관계대명사 & 수동형 동명사",
+          instruction: "다음 문장의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "She wrote an insightful book ① <u>which</u> she examines all the activities ② <u>that</u> occur at the end of a PC’s life, including ③ <u>being</u> snapped up by collectors.",
+          options: ["① which", "② that", "③ being"],
+          answerIndex: 0,
+          translation: "그녀는 통찰력 있는 책을 썼는데, 그 책에서 수집가들에게 덥석 구매되는 것을 포함하여 PC 수명의 끝에 일어나는 모든 활동들을 조사한다.",
+          explanation: "① 선행사 an insightful book 뒤에 주어·동사·목적어를 모두 갖춘 완전한 절(she examines all the activities)이 이어지므로 which를 in which 또는 where로 고쳐야 합니다."
+        },
+        {
+          concept: "부사절 뒤 명령문 & 간접의문문",
+          instruction: "다음 문장의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "If you notice physical tension, ① <u>reminding</u> yourself ② <u>that</u> stress gives you access to your hidden strength, and remember ③ <u>what</u> it felt like to succeed.",
+          options: ["① reminding", "② that", "③ what"],
+          answerIndex: 0,
+          translation: "신체적 긴장을 감지한다면, 스트레스가 여러분에게 숨겨진 힘에 접근할 기회를 준다는 점을 스스로에게 상기시키고, 성공했을 때 어떤 기분이었는지 기억하라.",
+          explanation: "① 조건 부사절(If you notice ~) 뒤에 이어지는 주절의 명령문이 되어야 하므로 분사 reminding을 동사원형 remind로 고쳐야 합니다."
+        },
+        {
+          concept: "동명사 주어 & 병렬 구조",
+          instruction: "다음 문장의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "① <u>Evaluate</u> ethical dilemmas carefully and ② <u>deciding</u> whether ③ <u>to ask</u> for guidance requires strong moral competence.",
+          options: ["① Evaluate", "② deciding", "③ to ask"],
+          answerIndex: 0,
+          translation: "윤리적 딜레마를 신중하게 평가하고 지침을 요청할지 결정하는 것은 강한 도덕적 역량을 필요로 한다.",
+          explanation: "① 술어동사 requires의 주어 역할을 하며 and 뒤의 동명사 deciding과 병렬 구조를 이루어야 하므로 Evaluate를 동명사 Evaluating으로 고쳐야 합니다."
+        },
+        {
+          concept: "분사구문과 완료형 수동 분사 (종합 고난도)",
+          instruction: "다음 문장의 밑줄 친 부분 중 어법상 틀린 것을 고르세요.",
+          sentence: "A caterpillar turning into a butterfly happens all the time, the rules ① <u>having been built</u> up over ages, ② <u>which</u> ③ <u>mean</u> that natural selection governs the process.",
+          options: ["① having been built", "② which", "③ mean"],
+          answerIndex: 2,
+          translation: "애벌레가 나비로 변하는 것은 규칙이 오랜 세월에 걸쳐 정립되어 왔기 때문에 항상 일어나며, 이는 자연 선택이 그 과정을 지배한다는 것을 의미한다.",
+          explanation: "③ 계속적 용법의 관계대명사 which가 앞 절의 내용 전체를 선행사로 받을 때는 단수 취급하므로, 복수동사 mean을 단수동사 means로 고쳐야 합니다."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 4. 애플리케이션 상태 관리
+    // =========================================================================
+    const state = {
+      currentTab: 0, // 0: 개념/단어, 1: 1단계, 2: 2단계, 3: 3단계
+      subTab: 'grammar', // 'grammar' | 'vocab'
+      hideMeanings: false,
+      filterUnmemorized: false,
+      memorizedWords: new Set(),
+      unlockedStages: { 1: true, 2: false, 3: false },
+      passedStages: { 1: false, 2: false, 3: false },
+      passThresholds: { 1: 5, 2: 8, 3: 10 },
+      // 현재 진행 중인 퀴즈 상태
+      quiz: {
+        stage: 1,
+        qIndex: 0,
+        score: 0,
+        answered: false,
+        userAnswers: [] // { qIndex, selectedIdx, isCorrect }
+      }
+    };
+
+    // =========================================================================
+    // 5. 초기화 및 렌더링 함수
+    // =========================================================================
+    function initApp() {
+      renderGrammarCards();
+      renderVocabList();
+      updateNavUI();
+    }
+
+    // 토스트 알림 (alert 대체)
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = message;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    // 상단 탭 및 진행 상태 UI 업데이트
+    function updateNavUI() {
+      for (let i = 0; i <= 3; i++) {
+        const btn = document.getElementById(`nav-${i}`);
+        if (!btn) continue;
+        const isCurrent = state.currentTab === i;
+        const isUnlocked = i === 0 || state.unlockedStages[i];
+
+        if (!isUnlocked) {
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed";
+        } else if (isCurrent) {
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm";
+        } else {
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+        }
+
+        if (i >= 2) {
+          const iconEl = document.getElementById(`nav-${i}-icon`);
+          if (iconEl) iconEl.textContent = isUnlocked ? '🔓' : '🔒';
+        }
+      }
+
+      // 상단 상태 뱃지 갱신
+      [1, 2, 3].forEach(stage => {
+        const badge = document.getElementById(`badge-s${stage}`);
+        if (!badge) return;
+        if (state.passedStages[stage]) {
+          badge.textContent = `${stage}단계: 통과`;
+          badge.className = "px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200";
+        } else if (state.unlockedStages[stage]) {
+          badge.textContent = `${stage}단계: 도전 가능`;
+          badge.className = "px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200";
+        } else {
+          badge.textContent = `${stage}단계: 잠김`;
+          badge.className = "px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200";
+        }
+      });
+    }
+
+    // 탭 전환 함수 (0단계 개념/단어, 1~3단계 퀴즈)
+    function switchTab(tabIndex) {
+      if (tabIndex > 0 && !state.unlockedStages[tabIndex]) {
+        showToast(`${tabIndex - 1}단계를 먼저 통과해야 ${tabIndex}단계가 열립니다.`);
+        return;
+      }
+
+      state.currentTab = tabIndex;
+      const stage0 = document.getElementById('stage-0');
+      const stageQuiz = document.getElementById('stage-quiz');
+
+      if (tabIndex === 0) {
+        stage0.classList.remove('hidden');
+        stageQuiz.classList.add('hidden');
+      } else {
+        stage0.classList.add('hidden');
+        stageQuiz.classList.remove('hidden');
+        startQuiz(tabIndex);
+      }
+      updateNavUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 0단계 문법 개념 카드 렌더링 (하위권 친화적 UI + 원문 예문 토글)
+    function renderGrammarCards() {
+      const container = document.getElementById('grammar-cards-container');
+      container.innerHTML = GRAMMAR_CONCEPTS.map(item => `
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm hover:border-indigo-300 transition-all">
+          <!-- 번호 & 한 줄 핵심 제목 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-xs">
+                ${item.id}
+              </span>
+              <h3 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">${item.title}</h3>
+            </div>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">지문 ${item.code}</span>
+          </div>
+
+          <!-- 3초 컷 치트키 박스 -->
+          <div class="bg-blue-50 border-l-4 border-blue-500 rounded-r-xl p-3.5 sm:p-4 mb-4">
+            <span class="inline-block text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded mb-1.5">⚡ 3초 컷 치트키</span>
+            <p class="text-sm sm:text-base font-bold text-blue-950 leading-snug">${item.cheatKey}</p>
+          </div>
+
+          <!-- 아주 쉬운 1초 예문 -->
+          <div class="bg-slate-50 rounded-xl p-3.5 sm:p-4 border border-slate-200/80 mb-3.5">
+            <span class="text-[11px] font-bold text-slate-500 block mb-1">👀 아주 쉬운 1초 예문</span>
+            <p class="font-en text-sm sm:text-base font-bold text-slate-900">${item.easyExample}</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${item.easyDesc}</p>
+          </div>
+
+          <!-- 짧은 함정 주의 팁 -->
+          <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-amber-900 mb-3.5">
+            <span class="font-extrabold shrink-0">⚠️ 함정 피하기:</span>
+            <span class="font-medium">${item.trap}</span>
+          </div>
+
+          <!-- 실제 지문 예문 접기/펼치기 버튼 -->
+          <div>
+            <button type="button" onclick="toggleOriginalExample(${item.id})" id="toggle-btn-${item.id}"
+              class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">
+              <span>🔍 실제 지문 예문 보기</span>
+              <span id="toggle-arrow-${item.id}" class="text-[10px]">▼</span>
+            </button>
+            <div id="orig-ex-${item.id}" class="hidden mt-3 bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 animate-fade-in">
+              <span class="text-[11px] font-bold text-indigo-600 block mb-1">📖 실제 지문 원문</span>
+              <p class="font-en text-sm font-semibold text-slate-900 leading-relaxed">${item.example}</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.translation}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 실제 지문 예문 토글 함수
+    function toggleOriginalExample(id) {
+      const panel = document.getElementById(`orig-ex-${id}`);
+      const btnText = document.querySelector(`#toggle-btn-${id} span:first-child`);
+      const arrow = document.getElementById(`toggle-arrow-${id}`);
+      const isHidden = panel.classList.contains('hidden');
+
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        btnText.textContent = "접어두기";
+        arrow.textContent = "▲";
+      } else {
+        panel.classList.add('hidden');
+        btnText.textContent = "🔍 실제 지문 예문 보기";
+        arrow.textContent = "▼";
+      }
+    }
+
+    // 0단계 서브 탭 전환 (문법 개념 vs 단어장)
+    function switchSubTab(type) {
+      state.subTab = type;
+      const btnGrammar = document.getElementById('subtab-grammar');
+      const btnVocab = document.getElementById('subtab-vocab');
+      const viewGrammar = document.getElementById('view-grammar');
+      const viewVocab = document.getElementById('view-vocab');
+
+      if (type === 'grammar') {
+        btnGrammar.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all";
+        btnVocab.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all";
+        viewGrammar.classList.remove('hidden');
+        viewVocab.classList.add('hidden');
+      } else {
+        btnVocab.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all";
+        btnGrammar.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all";
+        viewVocab.classList.remove('hidden');
+        viewGrammar.classList.add('hidden');
+      }
+    }
+
+    // 0단계 필수 단어장 렌더링
+    function renderVocabList() {
+      const container = document.getElementById('vocab-grid-container');
+      document.getElementById('vocab-count').textContent = VOCAB_LIST.length;
+      document.getElementById('memorized-counter').textContent = `${state.memorizedWords.size} / ${VOCAB_LIST.length}`;
+
+      const filtered = state.filterUnmemorized
+        ? VOCAB_LIST.filter(v => !state.memorizedWords.has(v.word))
+        : VOCAB_LIST;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-10 bg-slate-50 rounded-xl border border-slate-200 text-slate-500 text-sm">
+            🎉 모든 단어를 암기 완료했습니다!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(v => {
+        const isDone = state.memorizedWords.has(v.word);
+        return `
+          <div onclick="toggleWordMemorized('${v.word.replace(/'/g, "\\'")}')"
+               class="cursor-pointer select-none p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                 isDone
+                   ? 'bg-emerald-50/60 border-emerald-200 text-slate-500'
+                   : 'bg-white border-slate-200 hover:border-indigo-300 shadow-2xs'
+               }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-en font-bold text-sm sm:text-base ${isDone ? 'line-through text-slate-400' : 'text-slate-900'}">${v.word}</span>
+                <span class="text-[10px] text-slate-400 font-mono">#${v.code}</span>
+              </div>
+              <p class="text-xs sm:text-sm mt-0.5 truncate ${
+                state.hideMeanings && !isDone
+                  ? 'bg-slate-200 text-transparent rounded px-1.5 select-none'
+                  : isDone ? 'text-emerald-700' : 'text-slate-600'
+              }">
+                ${v.meaning}
+              </p>
+            </div>
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 ${
+              isDone ? 'bg-emerald-500 text-white font-bold' : 'bg-slate-100 text-slate-400'
+            }">
+              ✓
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWordMemorized(word) {
+      if (state.memorizedWords.has(word)) {
+        state.memorizedWords.delete(word);
+      } else {
+        state.memorizedWords.add(word);
+      }
+      renderVocabList();
+    }
+
+    function toggleHideMeanings() {
+      state.hideMeanings = !state.hideMeanings;
+      const btn = document.getElementById('btn-hide-meanings');
+      btn.textContent = state.hideMeanings ? '🙈 뜻 다시 보이기' : '👁️ 뜻 가리기 (암기 테스트)';
+      btn.className = state.hideMeanings
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-all'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-all';
+      renderVocabList();
+    }
+
+    function filterUnmemorized() {
+      state.filterUnmemorized = !state.filterUnmemorized;
+      const btn = document.getElementById('btn-filter-vocab');
+      btn.textContent = state.filterUnmemorized ? '📋 전체 단어 보기' : '📌 미암기 단어만 보기';
+      btn.className = state.filterUnmemorized
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-all'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-all';
+      renderVocabList();
+    }
+
+    // =========================================================================
+    // 6. 퀴즈 진행 로직 (1단계 ~ 3단계)
+    // =========================================================================
+    function startQuiz(stageNum) {
+      state.quiz = {
+        stage: stageNum,
+        qIndex: 0,
+        score: 0,
+        answered: false,
+        userAnswers: []
+      };
+
+      const levelMeta = {
+        1: { badge: "STAGE 1 · 기초 다지기", title: "1단계 기초 문법 테스트", req: "10문제 중 5개 이상", color: "bg-emerald-50 text-emerald-700" },
+        2: { badge: "STAGE 2 · 실력 키우기", title: "2단계 심화 문법 테스트", req: "10문제 중 8개 이상", color: "bg-amber-50 text-amber-700" },
+        3: { badge: "STAGE 3 · 마스터 도전", title: "3단계 최고난도 종합 테스트", req: "10문제 전부 정답 (10/10)", color: "bg-rose-50 text-rose-700" }
+      }[stageNum];
+
+      const badgeEl = document.getElementById('quiz-level-badge');
+      badgeEl.className = `inline-block px-2.5 py-0.5 rounded-md text-xs font-bold mb-1 ${levelMeta.color}`;
+      badgeEl.textContent = levelMeta.badge;
+
+      document.getElementById('quiz-level-title').textContent = levelMeta.title;
+      document.getElementById('quiz-pass-req').textContent = levelMeta.req;
+
+      document.getElementById('quiz-active-card').classList.remove('hidden');
+      document.getElementById('quiz-result-card').classList.add('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { stage, qIndex, score } = state.quiz;
+      const questions = QUIZ_DATA[stage];
+      const currentQ = questions[qIndex];
+
+      state.quiz.answered = false;
+
+      // 상단 진행도 갱신
+      document.getElementById('quiz-current-score').textContent = score;
+      document.getElementById('quiz-q-num').textContent = qIndex + 1;
+      document.getElementById('quiz-progress-bar').style.width = `${((qIndex + 1) / questions.length) * 100}%`;
+      document.getElementById('quiz-concept-tag').textContent = `#${currentQ.concept}`;
+
+      // 문제 및 지시문 표시
+      document.getElementById('quiz-instruction').textContent = currentQ.instruction;
+      document.getElementById('quiz-sentence').innerHTML = currentQ.sentence;
+
+      // 해설 패널 숨기기
+      document.getElementById('quiz-feedback-panel').classList.add('hidden');
+
+      // 선택지 버튼 생성
+      const optionsContainer = document.getElementById('quiz-options');
+      const labels = ["①", "②", "③", "④"];
+      optionsContainer.innerHTML = currentQ.options.map((opt, idx) => `
+        <button onclick="selectOption(${idx})" id="opt-btn-${idx}"
+          class="w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 font-en font-semibold text-sm sm:text-base text-slate-800 transition-all flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${labels[idx]}</span>
+            <span>${opt}</span>
+          </div>
+          <span id="opt-status-${idx}" class="text-xs font-extrabold"></span>
+        </button>
+      `).join('');
+    }
+
+    function selectOption(selectedIdx) {
+      if (state.quiz.answered) return; // 중복 클릭 방지
+      state.quiz.answered = true;
+
+      const { stage, qIndex } = state.quiz;
+      const currentQ = QUIZ_DATA[stage][qIndex];
+      const isCorrect = selectedIdx === currentQ.answerIndex;
+
+      if (isCorrect) {
+        state.quiz.score += 1;
+        document.getElementById('quiz-current-score').textContent = state.quiz.score;
+      }
+
+      state.quiz.userAnswers.push({
+        qIndex,
+        selectedIdx,
+        isCorrect
+      });
+
+      // 버튼 시각 피드백 처리
+      currentQ.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        const statusEl = document.getElementById(`opt-status-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40');
+
+        if (idx === currentQ.answerIndex) {
+          btn.className = "w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-en font-bold text-sm sm:text-base text-emerald-900 flex items-center justify-between gap-3";
+          statusEl.textContent = "정답 ✓";
+          statusEl.className = "text-xs font-extrabold text-emerald-600";
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = "w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 font-en font-bold text-sm sm:text-base text-rose-900 flex items-center justify-between gap-3";
+          statusEl.textContent = "오답 ✕";
+          statusEl.className = "text-xs font-extrabold text-rose-600";
+        } else {
+          btn.className = "w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/60 font-en font-medium text-sm sm:text-base text-slate-400 flex items-center justify-between gap-3";
+        }
+      });
+
+      // 즉시 해설 & 한글 해석 패널 표시
+      const bannerEl = document.getElementById('feedback-banner');
+      if (isCorrect) {
+        bannerEl.className = "flex items-center gap-2.5 px-4 py-3 rounded-xl font-bold text-sm mb-4 bg-emerald-100 text-emerald-800 border border-emerald-200";
+        bannerEl.innerHTML = `<span>🎉 정답입니다! 정확한 어법 포인트를 파악하셨네요.</span>`;
+      } else {
+        bannerEl.className = "flex items-center gap-2.5 px-4 py-3 rounded-xl font-bold text-sm mb-4 bg-rose-100 text-rose-800 border border-rose-200";
+        bannerEl.innerHTML = `<span>😅 아쉽습니다! 아래 해석과 해설을 통해 핵심 규칙을 확인해 보세요.</span>`;
+      }
+
+      document.getElementById('feedback-answer').textContent = currentQ.options[currentQ.answerIndex];
+      document.getElementById('feedback-translation').textContent = currentQ.translation;
+      document.getElementById('feedback-explanation').textContent = currentQ.explanation;
+
+      const nextBtnText = document.getElementById('btn-next-text');
+      nextBtnText.textContent = qIndex === 9 ? "최종 결과 확인하기" : "다음 문제로 이동";
+
+      document.getElementById('quiz-feedback-panel').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (state.quiz.qIndex < 9) {
+        state.quiz.qIndex += 1;
+        renderQuestion();
+      } else {
+        showStageResult();
+      }
+    }
+
+    // 단계 완료 결과 화면 표시
+    function showStageResult() {
+      const { stage, score, userAnswers } = state.quiz;
+      const req = state.passThresholds[stage];
+      const isPassed = score >= req;
+
+      document.getElementById('quiz-active-card').classList.add('hidden');
+      const resultCard = document.getElementById('quiz-result-card');
+      resultCard.classList.remove('hidden');
+
+      const iconEl = document.getElementById('result-icon');
+      const badgeEl = document.getElementById('result-status-badge');
+      const titleEl = document.getElementById('result-title');
+      const descEl = document.getElementById('result-desc');
+      const actionsEl = document.getElementById('result-actions');
+
+      document.getElementById('result-score-num').textContent = `${score} / 10`;
+      document.getElementById('result-req-num').textContent = `${req} / 10`;
+
+      if (isPassed) {
+        state.passedStages[stage] = true;
+        if (stage < 3) {
+          state.unlockedStages[stage + 1] = true;
+        }
+        updateNavUI();
+
+        iconEl.className = "w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4 shadow-sm";
+        iconEl.textContent = stage === 3 ? "👑" : "🎉";
+        badgeEl.className = "inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-emerald-100 text-emerald-700";
+        badgeEl.textContent = "통과 성공 · PASS";
+
+        if (stage < 3) {
+          titleEl.textContent = `축하합니다! ${stage}단계를 통과했습니다!`;
+          descEl.innerHTML = `10문제 중 <strong class="text-emerald-600">${score}문제</strong>를 맞혀 <strong>${stage + 1}단계</strong>가 잠금 해제되었습니다.`;
+          actionsEl.innerHTML = `
+            <button onclick="switchTab(${stage + 1})" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all">
+              🚀 ${stage + 1}단계 도전하기 →
+            </button>
+            <button onclick="startQuiz(${stage})" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all">
+              🔄 현재 단계 다시 풀기
+            </button>
+          `;
+        } else {
+          titleEl.textContent = "완벽합니다! 모든 단계를 마스터했습니다!";
+          descEl.innerHTML = `최고난도 3단계에서 <strong class="text-emerald-600">10문제 만점</strong>을 달성하여 전체 커리큘럼을 수료했습니다.`;
+          actionsEl.innerHTML = `
+            <button onclick="switchTab(0)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all">
+              📖 개념 & 단어장으로 돌아가기
+            </button>
+            <button onclick="startQuiz(3)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all">
+              🔄 3단계 다시 도전하기
+            </button>
+          `;
+        }
+      } else {
+        iconEl.className = "w-16 h-16 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mb-4 shadow-sm";
+        iconEl.textContent = "📚";
+        badgeEl.className = "inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-rose-100 text-rose-700";
+        badgeEl.textContent = "기준 미달 · RETRY";
+        titleEl.textContent = `아쉽네요! ${req - score}문제가 부족합니다.`;
+        descEl.innerHTML = `${stage}단계 통과 기준은 <strong>${req}문제 이상</strong>입니다. 아래 오답과 개념 카드를 복습한 뒤 다시 도전해 보세요!`;
+        actionsEl.innerHTML = `
+          <button onclick="startQuiz(${stage})" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all">
+            🔄 ${stage}단계 다시 풀기
+          </button>
+          <button onclick="switchTab(0)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all">
+            📖 문법 개념 복습하기
+          </button>
+        `;
+      }
+
+      // 틀린 문제 오답 리뷰 렌더링
+      const wrongItems = userAnswers.filter(a => !a.isCorrect);
+      const wrongSection = document.getElementById('wrong-review-section');
+      const wrongList = document.getElementById('wrong-review-list');
+
+      if (wrongItems.length > 0) {
+        wrongSection.classList.remove('hidden');
+        wrongList.innerHTML = wrongItems.map(item => {
+          const q = QUIZ_DATA[stage][item.qIndex];
+          return `
+            <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-200/80 text-sm">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-bold text-rose-700">문제 ${item.qIndex + 1} · #${q.concept}</span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">정답: ${q.options[q.answerIndex]}</span>
+              </div>
+              <p class="font-en text-slate-900 font-medium mb-2">${q.sentence}</p>
+              <p class="text-xs text-slate-600 mb-1"><strong>해석:</strong> ${q.translation}</p>
+              <p class="text-xs text-slate-700"><strong>해설:</strong> ${q.explanation}</p>
+            </div>
+          `;
+        }).join('');
+      } else {
+        wrongSection.classList.add('hidden');
+      }
+    }
+
+    // 앱 시작
+    window.onload = initApp;
+  </script>
+</body>
+</html>
